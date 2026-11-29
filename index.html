@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.116.0 — 🪧 Señales de senderos (Más funciones › Seguridad): colores GR · PR · SL y cómo leerlas en el camino. */
 /* v5.115.0 — ⏰📍❌ Avisos rápidos a la vista: el día de la salida, la tarjeta muestra «Llego tarde», «Ya estoy» y «No puedo» de un toque. */
 /* v5.114.0 — 🥐 Esmorzars ciclistes: Lleida y Aragón, con botones para ir a los bares de cada zona. */
 /* v5.113.0 — 🥐 Esmorzars ciclistes: 158 bares y restaurantes nuevos de Lleida y Aragón recomendados por Esmorzars de Forquilla (aparecen como fuente). */
@@ -1484,7 +1485,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.115.0</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.116.0</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -5486,9 +5487,30 @@ function reqSet(rid,qid,st){db.collection('open').doc(rid).collection('reqs').do
 const FEATURES=[
   ['Rodar en grupo',[['📡','Ciclistas del club cerca','Quién de tu club rueda a menos de 2 km','fn:openNearClub()'],['👥','Mi club','Tu club, sus grupetas y sus ciclistas','fn:openGroup()'],['🔔','Probar aviso de pinchazo','Escucha la sirena del pelotón','fn:alarmTest()'],['🛰️','Pelotón en vivo','GPS en vivo de tu grupo','peloton']]],
   ['Compartir y descubrir',[['🗺️','Rutas del club','Rutas compartidas en tu club','fn:openCommRoutes()'],['☕','Puntos ciclistas','Fuentes, cafés, talleres y más','fn:openPois()'],['📰','Actividad del club','Últimas salidas de tu club','fn:openFeed()'],['🎖️','Logros','Tus medallas','fn:openBadges()']]],
-  ['Seguridad',[['🆘','Alertas de seguridad','112, ubicación y WhatsApp','sos']]]
+  ['Seguridad',[['🆘','Alertas de seguridad','112, ubicación y WhatsApp','sos'],['🪧','Señales de senderos','Colores GR · PR · SL y qué significan','fn:openMarcas()']]]
 ];
 $('features').innerHTML=FEATURES.map(([g,items])=>`<div class="grp-t">${g}</div>`+items.map(([e,t,s,p])=>`<button class="li" onclick="${p.startsWith('fn:')?p.slice(3):p==='sos'?'sos()':p==='peloton'?`toast('Se activa al pulsar «Empezar salida» el día de la salida')`:`toast('${t}: próximamente')`}"><span class="em">${e}</span><div><b>${t}</b><small>${s}</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')).join('');
+/* v5.116.0 — 🪧 SEÑALES DE SENDEROS: colores GR · PR · SL (FEDME) y cómo leerlas en el camino. Solo texto, sin conexión. */
+function openMarcas(){
+  openRideId=null;
+  const bar=(c1,c2)=>`<svg viewBox="0 0 44 34" width="44" height="34" style="flex:none;border-radius:6px;background:#8b6b45"><rect x="5" y="6" width="34" height="8" rx="1.5" fill="#fff"/><rect x="5" y="18" width="34" height="8" rx="1.5" fill="${c2}"/></svg>`;
+  const mk=(svg,t,s)=>`<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)">${svg}<div><b style="display:block">${t}</b><small style="color:var(--txt2)">${s}</small></div></div>`;
+  const R='#d62828',P='#4a3520';
+  const recto=`<svg viewBox="0 0 44 34" width="44" height="34" style="flex:none;border-radius:6px;background:#8b6b45"><rect x="5" y="6" width="34" height="8" fill="#fff"/><rect x="5" y="18" width="34" height="8" fill="${R}"/></svg>`;
+  const giro=`<svg viewBox="0 0 44 34" width="44" height="34" style="flex:none;border-radius:6px;background:#8b6b45"><path d="M4 8h22l10 10" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M4 19h16l8 9" stroke="${R}" stroke-width="6" fill="none" stroke-linejoin="round"/></svg>`;
+  const cruz=`<svg viewBox="0 0 44 34" width="44" height="34" style="flex:none;border-radius:6px;background:#8b6b45"><path d="M10 6l24 22" stroke="#fff" stroke-width="6"/><path d="M34 6 10 28" stroke="${R}" stroke-width="6"/></svg>`;
+  $('rideBody').innerHTML=`<h2>🪧 Señales de senderos <button class="x" onclick="closeSheets()" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2>
+  <p style="color:var(--txt2);font-size:14px;margin:0 0 6px">Marcas oficiales de senderismo en España (FEDME), también en Cataluña. Siempre una franja <b>blanca</b> arriba y otra de color debajo.</p>
+  ${mk(bar('#fff','#d62828'),'⬜🟥 Blanco y rojo · GR','Gran Recorrido: más de 50 km, varias jornadas (p. ej. GR 11 Pirineo).')}
+  ${mk(bar('#fff','#f2c200'),'⬜🟨 Blanco y amarillo · PR','Pequeño Recorrido: de 10 a 50 km, una o dos jornadas.')}
+  ${mk(bar('#fff','#2a9d3c'),'⬜🟩 Blanco y verde · SL','Sendero Local: menos de 10 km, rutas cortas y fáciles.')}
+  <div class="grp-t" style="margin-top:14px">Cómo se leen en el camino</div>
+  ${mk(recto,'Dos franjas paralelas','Vas bien: sigue recto.')}
+  ${mk(giro,'Franjas con un quiebro','Gira hacia donde apunta el quiebro.')}
+  ${mk(cruz,'Una X (aspa)','Ese camino no es: vuelve atrás.')}
+  <div class="plc" style="margin-top:12px"><small style="color:var(--txt2);display:block">• Si en un poste hay varios colores, por ahí pasan varias rutas a la vez.<br>• Son senderos pensados para ir a pie: en bici, cede el paso a los caminantes y baja de la bici en tramos estrechos.<br>• Las rutas BTT llevan sus propias señales, con el color según la dificultad.</small></div>`;
+  openSheet('sh-ride');
+}
 function sos(){
   openRideId=null;
   $('rideBody').innerHTML=`<h2>Alertas de seguridad <button class="x" onclick="closeSheets()" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2>
@@ -6043,7 +6065,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.115.0';let usoT=0;
+const USO_APP='pro',USO_VER='5.116.0';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
