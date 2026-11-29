@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
+/* v1.66.1 — 🪧 Señales de senderos: añadidas las señales de los Centros BTT (verde, azul, rojo, negro). */
 /* v1.66.0 — 🪧 Señales de senderos (Más funciones › Seguridad): colores GR · PR · SL y cómo leerlas en el camino. */
 /* v1.65.0 — ⏰📍❌ Avisos rápidos a la vista: el día de la salida, la tarjeta muestra «Llego tarde», «Ya estoy» y «No puedo» de un toque. */
 /* v1.64.0 — 🥐 Esmorzars ciclistes: Lleida y Aragón, con botones para ir a los bares de cada zona. */
@@ -1317,7 +1318,7 @@ al grupo</button></div>
   </div>
   <button class="li rs-pro" style="margin-top:14px" onclick="openPro()"><span class="em">⭐</span><div><b>Pasar a RideSafe IA Pro</b><small><b style="color:var(--lime)">Totalmente gratis.</b> Todas las funciones. Misma cuenta, mismos datos.</small></div></button>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.66.0 (base 5.81.1)</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.66.1 (base 5.81.1)</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -5344,7 +5345,11 @@ function openMarcas(){
   ${mk(recto,'Dos franjas paralelas','Vas bien: sigue recto.')}
   ${mk(giro,'Franjas con un quiebro','Gira hacia donde apunta el quiebro.')}
   ${mk(cruz,'Una X (aspa)','Ese camino no es: vuelve atrás.')}
-  <div class="plc" style="margin-top:12px"><small style="color:var(--txt2);display:block">• Si en un poste hay varios colores, por ahí pasan varias rutas a la vez.<br>• Son senderos pensados para ir a pie: en bici, cede el paso a los caminantes y baja de la bici en tramos estrechos.<br>• Las rutas BTT llevan sus propias señales, con el color según la dificultad.</small></div>`;
+  <div class="plc" style="margin-top:12px"><small style="color:var(--txt2);display:block">• Si en un poste hay varios colores, por ahí pasan varias rutas a la vez.<br>• Son senderos pensados para ir a pie: en bici, cede el paso a los caminantes y baja de la bici en tramos estrechos.</small></div>
+  <div class="grp-t" style="margin-top:14px">🚵 Rutas BTT (Centros BTT)</div>
+  <p style="color:var(--txt2);font-size:14px;margin:0 0 6px">Placas con el logo BTT, una flecha y el <b>número de la ruta en un círculo de color</b>. El color dice la dificultad:</p>
+  ${[['#2a9d3c','Verde','Muy fácil: familias y principiantes.'],['#1e6fd9','Azul','Fácil: algo de desnivel, pistas sencillas.'],['#d62828','Rojo','Difícil: buena forma física y técnica.'],['#111','Negro','Muy difícil: solo ciclistas expertos.']].map((c,i)=>mk(`<svg viewBox="0 0 44 34" width="44" height="34" style="flex:none;border-radius:6px;background:#fff;border:1px solid #ccc"><circle cx="15" cy="17" r="10" fill="${c[0]}"/><text x="15" y="21.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="sans-serif">${i+1}</text><path d="M29 11l7 6-7 6" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,c[1],c[2])).join('')}
+  <div class="plc" style="margin-top:12px"><small style="color:var(--txt2);display:block">• Sigue siempre el número y el color de tu ruta en cada cruce.<br>• En el punto de acogida hay un panel con el mapa de todas las rutas del centro.<br>• Fuera de los Centros BTT cada zona usa su propia señalización: lleva el track en el GPS.</small></div>`;
   openSheet('sh-ride');
 }
 function sos(){
@@ -5901,7 +5906,7 @@ function gmapsRest(){
   open(null)}
 /* v1.59.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v1.60.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='simple',USO_VER='1.66.0';let usoT=0;
+const USO_APP='simple',USO_VER='1.66.1';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
