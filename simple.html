@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
+/* v1.68.1 — 🎙️ Avisos del grupo plegables: toca la línea del Pelotón o desliza hacia abajo para bajar los botones (y ver los datos); toca o desliza hacia arriba para subirlos. */
 /* v1.68.0 — 🎙️ Salida en grupo: el botón azul del walkie ya no queda cortado (iPhone y Android, vertical y horizontal) y el Pelotón (cuántos y quiénes) se ve siempre encima de los avisos. */
 /* v1.67.2 — ↩️ Vuelta atrás: se quitan los cambios de sonido de 5.117.0 y 5.117.1 (en iPhone no abría el micrófono y no sonaban los avisos). Todo queda como en 5.116.1. */
 /* v1.66.1 — 🪧 Señales de senderos: añadidas las señales de los Centros BTT (verde, azul, rojo, negro). */
@@ -1111,7 +1112,7 @@ button,.btn,.li,.chip,.mini,.lvcatch,[onclick]{touch-action:manipulation;-webkit
     <button class="lvwind" id="lvWind" style="display:none" onclick="lwSay(true)" aria-label="Viento: toca para oírlo"></button>
     <div class="lvgrid nav" id="lvNavRow" style="display:none"><div><b class="num" id="lvLeft">—</b><span>km restantes</span></div><div><b class="num" id="lvEta">—</b><span>llegada</span></div><div><b class="num" id="lvUp">0</b><span>m subidos</span></div></div>
     <div class="lvgroup" id="lvGroup" style="display:none"></div>
-    <div class="lvalert" id="lvAlert" style="display:none"><div class="a-pel" id="lvPelHdr" onclick="try{$('lvGroup').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}">🛰️ Pelotón</div><button class="a-flat" onclick="sendAlert('flat')">🔧 Pinchazo</button><button class="a-wait" onclick="sendAlert('wait')">✋ Esperad</button><button class="a-help" onclick="sendAlert('help')">🆘 Ayuda</button><button class="a-more" onclick="moreAlerts()" aria-label="Más avisos">➕ Más</button><button class="a-ptt" id="lvPtt" aria-label="Walkie: mantén pulsado para hablar al grupo">🎙️
+    <div class="lvalert" id="lvAlert" style="display:none"><div class="a-pel" id="lvPelHdr" onclick="lvAlMin()">🛰️ Pelotón</div><button class="a-flat" onclick="sendAlert('flat')">🔧 Pinchazo</button><button class="a-wait" onclick="sendAlert('wait')">✋ Esperad</button><button class="a-help" onclick="sendAlert('help')">🆘 Ayuda</button><button class="a-more" onclick="moreAlerts()" aria-label="Más avisos">➕ Más</button><button class="a-ptt" id="lvPtt" aria-label="Walkie: mantén pulsado para hablar al grupo">🎙️
 HABLAR
 al grupo</button></div>
     <div class="lvmus" id="lvMus" style="display:none"></div>
@@ -1320,7 +1321,7 @@ al grupo</button></div>
   </div>
   <button class="li rs-pro" style="margin-top:14px" onclick="openPro()"><span class="em">⭐</span><div><b>Pasar a RideSafe IA Pro</b><small><b style="color:var(--lime)">Totalmente gratis.</b> Todas las funciones. Misma cuenta, mismos datos.</small></div></button>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.68.0 (base 5.81.1)</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.68.1 (base 5.81.1)</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -5908,7 +5909,7 @@ function gmapsRest(){
   open(null)}
 /* v1.59.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v1.60.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='simple',USO_VER='1.68.0';let usoT=0;
+const USO_APP='simple',USO_VER='1.68.1';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -10294,6 +10295,21 @@ html.gmx #s-rutas.live .lvmus,html.gmx #s-rutas.live .lvhome{order:1}
   window.addEventListener('resize',function(){setTimeout(m,250)});window.addEventListener('orientationchange',function(){setTimeout(m,500)});
   window.addEventListener('load',function(){m();try{var b=document.querySelector('#s-rutas .lvbtns');if(b&&window.ResizeObserver)new ResizeObserver(m).observe(b)}catch(e){}});
   setInterval(function(){try{if(document.getElementById('s-rutas').classList.contains('live'))m()}catch(e){}},3000);})();
+</script>
+<style>
+/* v5.118.1 — Avisos del grupo plegables */
+html.gmx .lvalert .a-pel{position:relative;padding-right:44px!important}
+html.gmx .lvalert .a-pel::after{content:'⌄';position:absolute;right:6px;top:50%;transform:translateY(-55%);width:30px;height:26px;border-radius:8px;background:#111;color:#fff;font:900 20px/22px system-ui;text-align:center}
+html.gmx .lvalert.alMin .a-pel::after{content:'⌃';line-height:30px}
+html.gmx .lvalert.alMin>button{display:none!important}
+html.gmx .lvalert.alMin .a-pel{background:#1F6FD1;color:#fff;border-color:#111}
+</style>
+<script>
+function lvAlMin(v){var a=document.getElementById('lvAlert');if(!a)return;var on=typeof v==='boolean'?v:!a.classList.contains('alMin');a.classList.toggle('alMin',on);try{var p=document.getElementById('lvPelHdr');if(p)p.title=on?'Toca para ver los avisos':'Toca para bajar los avisos'}catch(e){}}
+(function(){var a=document.getElementById('lvAlert');if(!a)return;var y0=null,x0=0;
+  a.addEventListener('touchstart',function(e){e.stopPropagation();if(e.target.closest('.a-ptt'))return;var t=e.touches[0];y0=t.clientY;x0=t.clientX},{passive:true});
+  a.addEventListener('touchend',function(e){e.stopPropagation();if(y0==null)return;var t=e.changedTouches[0],dy=t.clientY-y0,dx=Math.abs(t.clientX-x0);y0=null;if(dx>Math.abs(dy))return;if(dy>40)lvAlMin(true);else if(dy<-40)lvAlMin(false)},{passive:true});
+})();
 </script>
 </body>
 </html>
