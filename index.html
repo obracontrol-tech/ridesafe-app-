@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.117.0 — 🎙️ Walkie Android → iPhone más estable: el iPhone reproduce los audios con un reproductor desbloqueado al primer toque, suena aunque tenga el botón de silencio puesto (iOS 17+), y el audio se reactiva al volver a la app. */
 /* v5.116.1 — 🪧 Señales de senderos: añadidas las señales de los Centros BTT (verde, azul, rojo, negro). */
 /* v5.116.0 — 🪧 Señales de senderos (Más funciones › Seguridad): colores GR · PR · SL y cómo leerlas en el camino. */
 /* v5.115.0 — ⏰📍❌ Avisos rápidos a la vista: el día de la salida, la tarjeta muestra «Llego tarde», «Ya estoy» y «No puedo» de un toque. */
@@ -1486,7 +1487,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.116.1</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.117.0</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6070,7 +6071,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.116.1';let usoT=0;
+const USO_APP='pro',USO_VER='5.117.0';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -7744,6 +7745,18 @@ const ptt={rec:null,chunks:[],t0:0,stream:null,toggle:false,played:{},queue:[],p
    Ahora: si el audio no es AAC (el que entienden todos), se convierte a WAV de voz (8 kHz) antes de enviarlo,
    y al recibir se reproduce con el motor de audio de la app (más fiable en iPhone que <audio>). */
 const PTT_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* v5.117.0 — iPhone: que el audio suene aunque esté el botón de silencio (iOS 17+) y un reproductor que se desbloquea con el primer toque.
+   Así los audios que llegan de Android suenan solos después, sin tener que tocar «Escuchar». */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function pttSilUrl(){if(ptt.silUrl)return ptt.silUrl;const n=800,dv=new DataView(new ArrayBuffer(44+n*2));const W=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  W(0,'RIFF');dv.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,16000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,n*2,true);
+  return ptt.silUrl=URL.createObjectURL(new Blob([dv.buffer],{type:'audio/wav'}))}
+function pttEl(){if(!ptt.el){const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');ptt.el=a}return ptt.el}
+function pttElUnlock(){if(!PTT_IOS||ptt.elOk||ptt.elTry)return;ptt.elTry=1;try{const a=pttEl();a.src=pttSilUrl();a.volume=1;const p=a.play();if(p&&p.then)p.then(()=>{ptt.elOk=1;ptt.elTry=0},()=>{ptt.elTry=0});else{ptt.elOk=1;ptt.elTry=0}}catch(e){ptt.elTry=0}}
+function pttPlayEl(v){return new Promise((ok,ko)=>{try{const a=pttEl();let fin=0;const end=e=>{if(fin)return;fin=1;a.onended=a.onerror=null;e?ko(e):ok()};
+  a.onended=()=>end();a.onerror=()=>end(new Error('audio'));a.src='data:'+(v.mime||'audio/wav')+';base64,'+v.audio;a.volume=1;
+  const p=a.play();if(p&&p.catch)p.catch(e=>end(e||new Error('bloqueado')));setTimeout(()=>end(),((v.dur||5)+4)*1000)}catch(e){ko(e)}})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{if(AC&&AC.state!=='running')AC.resume()}catch(e){}}});
 function pttSafe(m){m=String(m||'');return /mp4a|aac/i.test(m)||(PTT_IOS&&/mp4/i.test(m))||/wav/i.test(m)}
 async function pttToWav(blob){
   const ab=await blob.arrayBuffer();alarmUnlock();const ac=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -7757,7 +7770,7 @@ async function pttToWav(blob){
   for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]*gain));dv.setInt16(44+i*2,x<0?x*0x8000:x*0x7FFF,true)}
   return new Blob([dv.buffer],{type:'audio/wav'})}
 /* El iPhone solo deja sonar audio después de un toque: cualquier toque en la app lo deja desbloqueado */
-['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{alarmUnlock();if(AC&&AC.state!=='running')AC.resume()}catch(e){}},{capture:true,passive:true}));
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{alarmUnlock();if(AC&&AC.state!=='running')AC.resume()}catch(e){}try{pttElUnlock()}catch(e){}},{capture:true,passive:true}));
 function pttPlayAC(v){return new Promise(async(ok,ko)=>{try{alarmUnlock();if(!AC)return ko(new Error('sin AC'));
   if(AC.state!=='running'){try{await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,400))])}catch(e){}}
   if(AC.state!=='running')return ko(new Error('audio bloqueado'));
@@ -7844,7 +7857,7 @@ function pttPlayNext(){
   musDuck((v.dur||5)*1000+2500);beepPtt(990);vib([80,60,80]);
   setTimeout(()=>{
     const done=()=>{ptt.playing=false;setTimeout(()=>{if(!ptt.playing)m.classList.remove('show')},2500);setTimeout(pttPlayNext,600)};
-    pttPlayAC(v).then(()=>{musAfterVoice();done()}).catch(()=>{
+    (PTT_IOS&&ptt.elOk?pttPlayEl(v).catch(()=>pttPlayAC(v)):pttPlayAC(v)).then(()=>{musAfterVoice();done()}).catch(()=>{
     const a=new Audio('data:'+(v.mime||'audio/webm')+';base64,'+v.audio);a.volume=1;
     a.onended=()=>{musAfterVoice();done()};a.onerror=()=>{musAfterVoice();toast('🎙️ '+name+' ha enviado un audio que este móvil no puede reproducir');done()};
     a.play().catch(()=>{m.innerHTML=`<span>🎙️ ${esc(name)} te ha hablado</span><button onclick="pttReplay()">▶ Escuchar</button>`;ptt.playing=false;setTimeout(pttPlayNext,600)});
