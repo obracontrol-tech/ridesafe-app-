@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.118.0 — 🎙️ Salida en grupo: el botón azul del walkie ya no queda cortado (iPhone y Android, vertical y horizontal) y el Pelotón (cuántos y quiénes) se ve siempre encima de los avisos. */
 /* v5.117.2 — ↩️ Vuelta atrás: se quitan los cambios de sonido de 5.117.0 y 5.117.1 (en iPhone no abría el micrófono y no sonaban los avisos). Todo queda como en 5.116.1. */
 /* v5.116.1 — 🪧 Señales de senderos: añadidas las señales de los Centros BTT (verde, azul, rojo, negro). */
 /* v5.116.0 — 🪧 Señales de senderos (Más funciones › Seguridad): colores GR · PR · SL y cómo leerlas en el camino. */
@@ -1237,7 +1238,7 @@ button,.btn,.li,.chip,.mini,.lvcatch,[onclick]{touch-action:manipulation;-webkit
     <button class="lvwind" id="lvWind" style="display:none" onclick="lwSay(true)" aria-label="Viento: toca para oírlo"></button>
     <div class="lvgrid nav" id="lvNavRow" style="display:none"><div><b class="num" id="lvLeft">—</b><span>km restantes</span></div><div><b class="num" id="lvEta">—</b><span>llegada</span></div><div><b class="num" id="lvUp">0</b><span>m subidos</span></div></div>
     <div class="lvgroup" id="lvGroup" style="display:none"></div>
-    <div class="lvalert" id="lvAlert" style="display:none"><button class="a-flat" onclick="sendAlert('flat')">🔧 Pinchazo</button><button class="a-wait" onclick="sendAlert('wait')">✋ Esperad</button><button class="a-help" onclick="sendAlert('help')">🆘 Ayuda</button><button class="a-more" onclick="moreAlerts()" aria-label="Más avisos">➕ Más</button><button class="a-ptt" id="lvPtt" aria-label="Walkie: mantén pulsado para hablar al grupo">🎙️
+    <div class="lvalert" id="lvAlert" style="display:none"><div class="a-pel" id="lvPelHdr" onclick="try{$('lvGroup').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}">🛰️ Pelotón</div><button class="a-flat" onclick="sendAlert('flat')">🔧 Pinchazo</button><button class="a-wait" onclick="sendAlert('wait')">✋ Esperad</button><button class="a-help" onclick="sendAlert('help')">🆘 Ayuda</button><button class="a-more" onclick="moreAlerts()" aria-label="Más avisos">➕ Más</button><button class="a-ptt" id="lvPtt" aria-label="Walkie: mantén pulsado para hablar al grupo">🎙️
 HABLAR
 al grupo</button></div>
     <div class="lvmus" id="lvMus" style="display:none"></div>
@@ -1487,7 +1488,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.117.2</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.118.0</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6071,7 +6072,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.117.2';let usoT=0;
+const USO_APP='pro',USO_VER='5.118.0';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -7913,7 +7914,7 @@ function renderLive(){
   if(live.rideId){
     const now=Date.now();const ms=Object.values(live.members).filter(v=>now-v.t<600000);
     const me=live.pts.at(-1);
-    {const ge=$('lvGroup');if(!ge.querySelector('#lvGm'))ge.innerHTML='<b id="lvGh"></b><div id="lvCs"></div><div id="lvGm"></div>';const gh='🛰️ Pelotón: '+(ms.length+1)+' conectados';if($('lvGh').textContent!==gh)$('lvGh').textContent=gh;const cb=liveCatchBtn(ms,me,now),cs=$('lvCs');if(cs.__h!==cb){cs.__h=cb;cs.innerHTML=cb}$('lvGm').innerHTML=ms.map(v=>`<span class="gm"><i style="background:${colorOf(v.name)}">${ini(v.name)}</i>${esc(String(v.name).split(' ')[0])} · ${me?(hav(me,[v.lat,v.lng])*1000<1000?Math.round(hav(me,[v.lat,v.lng])*1000)+' m':hav(me,[v.lat,v.lng]).toFixed(1)+' km'):'—'}${now-v.t>120000?' · sin señal':''}</span>`).join('')}
+    {const ge=$('lvGroup');if(!ge.querySelector('#lvGm'))ge.innerHTML='<b id="lvGh"></b><div id="lvCs"></div><div id="lvGm"></div>';const gh='🛰️ Pelotón: '+(ms.length+1)+' conectados';if($('lvGh').textContent!==gh)$('lvGh').textContent=gh;{const ph=$('lvPelHdr');if(ph){const pt=gh+(ms.length?' · '+ms.map(v=>String(v.name||'').split(' ')[0]).join(', '):' · solo tú');if(ph.textContent!==pt)ph.textContent=pt}}const cb=liveCatchBtn(ms,me,now),cs=$('lvCs');if(cs.__h!==cb){cs.__h=cb;cs.innerHTML=cb}$('lvGm').innerHTML=ms.map(v=>`<span class="gm"><i style="background:${colorOf(v.name)}">${ini(v.name)}</i>${esc(String(v.name).split(' ')[0])} · ${me?(hav(me,[v.lat,v.lng])*1000<1000?Math.round(hav(me,[v.lat,v.lng])*1000)+' m':hav(me,[v.lat,v.lng]).toFixed(1)+' km'):'—'}${now-v.t>120000?' · sin señal':''}</span>`).join('')}
   }
 }
 /* v4.5.3 — Si llegas tarde y ya has empezado: botón para alcanzar al grupo */
@@ -12311,6 +12312,32 @@ window.vcMicTest=function(){
       if(paso==='lista'){tst(nm==='NotFoundError'?'📡 No se eligió ningún radar. Si no salió la lista, activa Bluetooth y Ubicación del móvil y prueba otra vez':'📡 No se pudo abrir la lista de Bluetooth ('+nm+')',7000);return}
       tst(/6a4e3200|fdb0|No Services|service|characteristic/i.test(m)?'📡 '+(R.dev&&R.dev.name||'Este aparato')+' conecta, pero no envía datos de radar compatibles Garmin. Prueba la Radar beta y mándame captura de «Datos técnicos»':'📡 No conecta con '+(R.dev&&R.dev.name||'el radar')+' ('+nm+'). Cierra CoospoRide, desenlázalo del Garmin y prueba otra vez',9000)}};
 })();
+</script>
+<style>
+/* v5.118.0 — Salida en grupo: Pelotón siempre a la vista y walkie sin cortar.
+   Los avisos se pegan justo encima de Pausa/Terminar/SOS midiendo su altura de verdad (en iPhone es más alta por la barra de inicio). */
+html.gmx .lvalert .a-pel{grid-column:1/-1;grid-row:1;font:800 14px/1.25 system-ui,sans-serif;color:#111;background:#E5E7EB;border:2px solid #111;border-radius:12px;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+html.gmx .lvalert{grid-template-rows:auto auto auto!important}
+html.gmx .lvalert .a-flat{grid-column:1;grid-row:2}
+html.gmx .lvalert .a-wait{grid-column:2;grid-row:2}
+html.gmx .lvalert .a-help{grid-column:1;grid-row:3}
+html.gmx .lvalert .a-more{grid-column:2;grid-row:3}
+html.gmx .lvalert .a-ptt{grid-row:2/4!important;min-height:100px!important}
+html.gmx #s-rutas.live .lvalert{order:2;position:sticky!important;bottom:var(--lvbH,68px)!important;z-index:4;padding-top:6px}
+html.gmx #s-rutas.live .lvalert::before{content:'';position:absolute;inset:-6px -8px -8px;background:var(--bg);z-index:-1}
+html.gmx #s-rutas.live .lvbtns{order:3;position:sticky!important;bottom:0;z-index:5;background:var(--bg)}
+html.gmx #s-rutas.live .lvmus,html.gmx #s-rutas.live .lvhome{order:1}
+@media (orientation:landscape) and (max-height:620px){
+  html.gmx #s-rutas.live .lvalert button{min-height:40px!important}
+  html.gmx #s-rutas.live .lvalert .a-ptt{min-height:86px!important}
+  html.gmx #s-rutas.live .lvalert .a-pel{padding:5px 10px;font-size:13px}
+}
+</style>
+<script>
+(function(){function m(){try{var s=document.getElementById('s-rutas'),b=s&&s.querySelector('.lvbtns');if(!b)return;var hgt=Math.ceil(b.getBoundingClientRect().height)+6;if(hgt>20)s.style.setProperty('--lvbH',hgt+'px')}catch(e){}}
+  window.addEventListener('resize',function(){setTimeout(m,250)});window.addEventListener('orientationchange',function(){setTimeout(m,500)});
+  window.addEventListener('load',function(){m();try{var b=document.querySelector('#s-rutas .lvbtns');if(b&&window.ResizeObserver)new ResizeObserver(m).observe(b)}catch(e){}});
+  setInterval(function(){try{if(document.getElementById('s-rutas').classList.contains('live'))m()}catch(e){}},3000);})();
 </script>
 </body>
 </html>
