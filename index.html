@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.118.2 — 📱 Android: la pantalla ya no vuelve a vertical cada vez que llega un aviso del grupo; se queda en horizontal hasta que tú la cambies. */
 /* v5.118.1 — 🎙️ Avisos del grupo plegables: toca la línea del Pelotón o desliza hacia abajo para bajar los botones (y ver los datos); toca o desliza hacia arriba para subirlos. */
 /* v5.118.0 — 🎙️ Salida en grupo: el botón azul del walkie ya no queda cortado (iPhone y Android, vertical y horizontal) y el Pelotón (cuántos y quiénes) se ve siempre encima de los avisos. */
 /* v5.117.2 — ↩️ Vuelta atrás: se quitan los cambios de sonido de 5.117.0 y 5.117.1 (en iPhone no abría el micrófono y no sonaban los avisos). Todo queda como en 5.116.1. */
@@ -1489,7 +1490,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.118.1</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.118.2</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -5202,7 +5203,7 @@ function saverOn(){
       const h=$('svHint');h.style.opacity=1;clearTimeout(h._t);h._t=setTimeout(()=>h.style.opacity=0,2500)})}
   d.classList.add('show');const h=$('svHint');h.style.opacity=1;clearTimeout(h._t);h._t=setTimeout(()=>h.style.opacity=0,4000);
   saverTick();clearInterval(saverT);saverT=setInterval(saverTick,1000);
-  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  try{window.__svFS=!document.fullscreenElement;if(window.__svFS&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{window.__svFS=false})}catch(e){}   // v5.118.2: solo sale de pantalla completa si la puso el modo ahorro
   keepAwake();speak('Modo ahorro. El GPS sigue grabando');
 }
 function saverTick(){
@@ -5220,7 +5221,7 @@ function saverPeek(ms){const d=$('saver');if(!d||!live.on)return;
 function saverBack(){saverPeekT=null;const d=$('saver');if(!d||!live.on)return;
   d.classList.add('show');saverTick();clearInterval(saverT);saverT=setInterval(saverTick,1000)}
 ['pointerdown','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(saverPeekT&&!(e.target.closest&&e.target.closest('#saver'))){clearTimeout(saverPeekT);saverPeekT=setTimeout(saverBack,20000)}},{passive:true,capture:true}));
-function saverOff(){clearTimeout(saverPeekT);saverPeekT=null;clearInterval(saverT);const d=$('saver');if(d)d.classList.remove('show');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+function saverOff(){clearTimeout(saverPeekT);saverPeekT=null;clearInterval(saverT);const d=$('saver');if(d)d.classList.remove('show');try{if(window.__svFS&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}window.__svFS=false}
 function alertWA(){if(!live.waText)return;window.open('https://wa.me/?text='+encodeURIComponent(live.waText),'_blank')}
 function alertGo(id){const v=(live.members||{})[id];if(!v)return;live.follow=false;map.easeTo({center:[v.lng,v.lat],zoom:16})}
 function alarmTest(){alarmUnlock();alarmSound('flat',2);alarmShow('flat','Prueba de aviso','Así sonará cuando alguien del grupo pinche. Sube el volumen del móvil.',[['Parar','al-main','alarmClose()']])}
@@ -6073,7 +6074,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.118.1';let usoT=0;
+const USO_APP='pro',USO_VER='5.118.2';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
