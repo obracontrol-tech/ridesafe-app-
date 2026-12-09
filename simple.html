@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
+/* v1.67.1 — 🔊 iPhone: sonido más fuerte. Cuando el micrófono se cierra (walkie, «Oye bici», casco), el iPhone vuelve a sacar el sonido por el altavoz a todo volumen en vez de por el auricular de llamada. */
 /* v1.67.0 — 🎙️ Walkie Android → iPhone más estable: el iPhone reproduce los audios con un reproductor desbloqueado al primer toque, suena aunque tenga el botón de silencio puesto (iOS 17+), y el audio se reactiva al volver a la app. */
 /* v1.66.1 — 🪧 Señales de senderos: añadidas las señales de los Centros BTT (verde, azul, rojo, negro). */
 /* v1.66.0 — 🪧 Señales de senderos (Más funciones › Seguridad): colores GR · PR · SL y cómo leerlas en el camino. */
@@ -1319,7 +1320,7 @@ al grupo</button></div>
   </div>
   <button class="li rs-pro" style="margin-top:14px" onclick="openPro()"><span class="em">⭐</span><div><b>Pasar a RideSafe IA Pro</b><small><b style="color:var(--lime)">Totalmente gratis.</b> Todas las funciones. Misma cuenta, mismos datos.</small></div></button>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.67.0 (base 5.81.1)</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Simple · versión 1.67.1 (base 5.81.1)</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -5907,7 +5908,7 @@ function gmapsRest(){
   open(null)}
 /* v1.59.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v1.60.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='simple',USO_VER='1.67.0';let usoT=0;
+const USO_APP='simple',USO_VER='1.67.1';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -7547,7 +7548,24 @@ const ptt={rec:null,chunks:[],t0:0,stream:null,toggle:false,played:{},queue:[],p
 const PTT_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* v5.117.0 — iPhone: que el audio suene aunque esté el botón de silencio (iOS 17+) y un reproductor que se desbloquea con el primer toque.
    Así los audios que llegan de Android suenan solos después, sin tener que tocar «Escuchar». */
-try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+/* v5.117.1 — iPhone: al abrir el micrófono el iPhone pasa a «modo llamada» y el sonido sale flojo (por el auricular).
+   Ahora: modo «grabar» solo mientras el micro está abierto; al cerrarlo, vuelta al modo «reproducir» (altavoz, volumen normal). Solo iPhone (iOS 17+). */
+(function(){const S=navigator.audioSession;if(!S)return;
+  let n=0,t=null;const set=v=>{try{if(S.type!==v)S.type=v}catch(e){}};
+  const up=()=>{clearTimeout(t);n++;set('play-and-record')};
+  const down=()=>{n=Math.max(0,n-1);clearTimeout(t);if(!n)t=setTimeout(()=>{if(!n){set('playback');try{if(AC&&AC.state!=='running')AC.resume()}catch(e){}}},400)};
+  window.rsMicUp=up;window.rsMicDown=down;set('playback');
+  const md=navigator.mediaDevices;
+  if(md&&md.getUserMedia){const g=md.getUserMedia.bind(md);md.getUserMedia=function(c){if(!(c&&c.audio))return g(c);up();
+    return g(c).then(s=>{const ts=s.getAudioTracks();let left=ts.length;if(!left){down();return s}
+      ts.forEach(tr=>{let done=0;const fin=()=>{if(done)return;done=1;if(--left<=0)down()};tr.addEventListener('ended',fin);const st=tr.stop.bind(tr);tr.stop=function(){fin();return st()}});return s},
+    e=>{down();throw e})}}
+  const R0=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(R0){const W=function(){const r=new R0();let on=0;const off=()=>{if(on){on=0;down()}};const st=r.start;
+      r.start=function(){if(!on){on=1;up()}try{return st.apply(r,arguments)}catch(e){off();throw e}};
+      try{r.addEventListener('end',off)}catch(e){}return r};
+    W.prototype=R0.prototype;if(window.SpeechRecognition)window.SpeechRecognition=W;if(window.webkitSpeechRecognition)window.webkitSpeechRecognition=W}
+})();
 function pttSilUrl(){if(ptt.silUrl)return ptt.silUrl;const n=800,dv=new DataView(new ArrayBuffer(44+n*2));const W=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
   W(0,'RIFF');dv.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,16000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,n*2,true);
   return ptt.silUrl=URL.createObjectURL(new Blob([dv.buffer],{type:'audio/wav'}))}
