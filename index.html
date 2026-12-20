@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.119.1 — 🎨 Textos más visibles: en Ajustes el título va en naranja y la explicación en blanco luminoso; los textos grises de toda la app pasan a blanco claro. */
 /* v5.119.0 — 🎨 Nuevos colores «Noche Lima»: fondo y tarjetas azul noche, verde lima para botones y etiquetas, títulos en naranja, marco azul en cada tarjeta y efecto tecla al tocar (antes beta colores-beta.html 1.2). Solo imagen. */
 /* v5.118.2 — 📱 Android: la pantalla ya no vuelve a vertical cada vez que llega un aviso del grupo; se queda en horizontal hasta que tú la cambies. */
 /* v5.118.1 — 🎙️ Avisos del grupo plegables: toca la línea del Pelotón o desliza hacia abajo para bajar los botones (y ver los datos); toca o desliza hacia arriba para subirlos. */
@@ -1173,8 +1174,8 @@ button,.btn,.li,.chip,.mini,.lvcatch,[onclick]{touch-action:manipulation;-webkit
 
 <style id="nlTema">
 /* ===== v5.119.0 — TEMA «Noche Lima» — azul noche + verde lima + naranja. Solo imagen. ===== */
-html{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#A7B4CA;
- --bg:#0B1426;--card:#111D33;--card2:#16253F;--line:#22324D;--lime:#A3E635;--on-lime:#0B1426;--txt:#FFFFFF;--txt2:#A7B4CA}
+html{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#E6EDF7;
+ --bg:#0B1426;--card:#111D33;--card2:#16253F;--line:#22324D;--lime:#A3E635;--on-lime:#0B1426;--txt:#FFFFFF;--txt2:#E6EDF7}
 html body,html body #app#app .screen,html body #app{background:var(--nl-bg)!important;color:#fff!important}
 html body #app#app .head{background:var(--nl-bg)!important;border-bottom:3px solid var(--nl-lime)!important}
 html body #app#app .head h1{color:#fff!important}
@@ -1256,6 +1257,11 @@ html body #app#app .li:hover,html body #app#app .qa button:hover,html body #app#
 html body #app#app .li:active,html body #app#app .qa button:active,html body #app#app .pcard:active,html body #app#app .rc:active,html body #app#app .goal:active,html body #app#app #updCard:active{transform:translateY(1px) scale(.985)!important;border-color:var(--nl-lime)!important;box-shadow:0 0 0 2px var(--nl-lime),0 2px 8px rgba(0,0,0,.4)!important;background:linear-gradient(160deg,#20365C,#16253F)!important}
 html body #app#app .li:focus-visible,html body #app#app .qa button:focus-visible,html body #app#app .pcard:focus-visible{outline:2px solid var(--nl-lime)!important;outline-offset:2px}
 html.gmx body,html body{background:#0B1426!important}
+/* v5.119.1 — Ajustes: título en naranja y explicación en blanco luminoso */
+html body #app#app .set{color:var(--nl-or)!important;font-weight:800!important}
+html body #app#app .set small,html body #app#app .set small *,html body #app#app .set p{color:#F3F7FC!important;font-size:13px!important;line-height:1.45!important}
+html body #app#app .set small b{color:#FFFFFF!important}
+html body #app#app .screen small[style*="--txt2"],html body #app#app .screen p[style*="--txt2"]{color:#E6EDF7!important}
 </style>
 </head>
 <body>
@@ -1578,7 +1584,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.0</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.1</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6162,7 +6168,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.119.0';let usoT=0;
+const USO_APP='pro',USO_VER='5.119.1';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
