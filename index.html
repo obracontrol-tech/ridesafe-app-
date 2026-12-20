@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.119.4 — 📍 Al elegir un punto en el mapa (salida, llegada, encuentro) la tarjeta de abajo va en azul noche y la dirección se lee en blanco. Los colores de la app ya no los pisa el tema Garmin claro en ventanas fuera de las pantallas. */
 /* v5.119.3 — 🔧 Revisión: los últimos textos grises se ven en blanco, el modo Trail de la e-bike vuelve a azul (no se confunde con Eco) y se apaga un conversor antiguo de colores que mezclaba lima y azul y vigilaba toda la página. */
 /* v5.119.2 — 🗺️ Planificador: los campos de salida/llegada, las rutas alternativas, el perfil y las subidas ya se ven (azul noche). La tarjeta de subidas muestra siempre el desnivel del tramo (subida, bajada, altitud, pendiente máxima) y, si no hay subidas fuertes, los tramos que suben suave. */
 /* v5.119.1 — 🎨 Textos más visibles: en Ajustes el título va en naranja y la explicación en blanco luminoso; los textos grises de toda la app pasan a blanco claro. */
@@ -1176,8 +1177,7 @@ button,.btn,.li,.chip,.mini,.lvcatch,[onclick]{touch-action:manipulation;-webkit
 
 <style id="nlTema">
 /* ===== v5.119.0 — TEMA «Noche Lima» — azul noche + verde lima + naranja. Solo imagen. ===== */
-html,html:root[data-theme]{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#E6EDF7;
- --bg:#0B1426;--card:#111D33;--card2:#16253F;--line:#22324D;--lime:#A3E635;--on-lime:#0B1426;--txt:#FFFFFF;--txt2:#E6EDF7}
+html,html:root[data-theme],html.gmx:root,html.gmx:root[data-theme]{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#E6EDF7;--bg:#0B1426!important;--card:#111D33!important;--card2:#16253F!important;--line:#22324D!important;--lime:#A3E635!important;--on-lime:#0B1426!important;--txt:#FFFFFF!important;--txt2:#E6EDF7!important}
 html body,html body #app#app .screen,html body #app{background:var(--nl-bg)!important;color:#fff!important}
 html body #app#app .head{background:var(--nl-bg)!important;border-bottom:3px solid var(--nl-lime)!important}
 html body #app#app .head h1{color:#fff!important}
@@ -1302,6 +1302,17 @@ html body #app#app :is(.sheet,.screen,.planpanel){--txt:#FFFFFF;--txt2:#E6EDF7;-
 html body #app#app .pc-tag{background:var(--nl-card2)!important;color:var(--nl-lime)!important}
 html body #app#app .mside button{color:#FFFFFF!important}
 html body #app#app .rec button{color:#0B1426!important}
+/* v5.119.4 — Elegir punto en el mapa (salida, llegada…) en azul noche */
+html body #picker .pbottom{background:var(--nl-bg)!important;border-top:2px solid var(--nl-lime)!important;color:#fff!important}
+html body #picker .paddr small{color:var(--nl-or)!important;font-weight:700!important}
+html body #picker .paddr b{color:#FFFFFF!important}
+html body #picker .ptitle{background:var(--nl-bg)!important;color:#fff!important;border-color:var(--nl-line)!important}
+html body #picker .pside button,html body #picker .ptop .round{background:var(--nl-bg)!important;color:#fff!important;border:1.5px solid rgba(59,130,246,.75)!important}
+html body #picker .pside svg,html body #picker .ptop .round svg{stroke:#fff!important}
+html body #picker .search{background:var(--nl-bg)!important;border:1.5px solid rgba(59,130,246,.75)!important}
+html body #picker .search input{color:#fff!important;background:transparent!important}
+html.gmx body .lvaway{color:#0B1426!important;background:#A3E635!important;border-color:#0B1426!important}
+html body #picker .btn-lime{background:var(--nl-lime)!important;color:var(--nl-bg)!important}
 </style>
 </head>
 <body>
@@ -1624,7 +1635,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.3</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.4</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6208,7 +6219,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.119.3';let usoT=0;
+const USO_APP='pro',USO_VER='5.119.4';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
