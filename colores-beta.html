@@ -177,7 +177,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>RideSafe IA · Beta colores</title>
+<title>RideSafe IA · Beta colores 1.1</title>
 <meta name="description" content="RideSafe IA — organiza salidas en bici con tu comunidad: día, hora, punto de salida y punto de encuentro.">
 <meta name="theme-color" content="#0E1A2B">
 <link rel="manifest" href="manifest.json">
@@ -1227,6 +1227,28 @@ html body #app#app .guiaT,html body #app#app .guiaL,html body #app#app .zone,htm
 html body #app#app .qa span[style*=background],html body #app#app .sheet span[style*=background]{color:var(--nl-bg)!important}
 html body #app#app .guiaL{background:var(--nl-lime)!important}
 html body #app#app .seg button{color:#fff!important}
+/* 1.1 — Panel del planificador / Diseñador */
+html body #app#app .planpanel{background:var(--nl-bg)!important;border-top:2px solid var(--nl-lime)!important;color:#fff!important}
+html body #app#app .pdown{background:var(--nl-lime)!important;color:var(--nl-bg)!important;font-weight:900!important}
+html body #app#app .planpanel .phead b,html body #app#app .planpanel .phead,html body #app#app #planTitle{color:var(--nl-or)!important}
+html body #app#app .planpanel .mini{background:var(--nl-card2)!important;color:#fff!important;border:1px solid var(--nl-line)!important}
+html body #app#app .planpanel .chip{background:var(--nl-card2)!important;color:#fff!important;border:1px solid var(--nl-line)!important}
+html body #app#app .planpanel .chip.on{background:var(--nl-lime)!important;color:var(--nl-bg)!important;border-color:var(--nl-lime)!important}
+html body #app#app #planHint,html body #app#app .phead small{color:var(--nl-lime)!important}
+html body #app#app .drw-here{background:rgba(163,230,53,.10)!important;border:1.5px dashed var(--nl-lime)!important;color:var(--nl-lime)!important}
+html body #app#app .drw button,html body #app#app .drw2 button,html body #app#app .drw-mini button{background:var(--nl-card2)!important;color:#fff!important;border:1px solid var(--nl-line)!important;opacity:1!important}
+html body #app#app .drw button:disabled,html body #app#app .drw2 button:disabled,html body #app#app .drw-mini button:disabled{color:#8FA0BB!important;background:var(--nl-card)!important}
+html body #app#app .drw-mini button.on{border-color:var(--nl-lime)!important;color:var(--nl-lime)!important;background:rgba(163,230,53,.12)!important}
+html body #app#app .drw-seg{background:var(--nl-card)!important;border:1px solid var(--nl-line)!important}
+html body #app#app .drw-seg button{background:transparent!important;color:#fff!important}
+html body #app#app .drw-seg button.on{background:var(--nl-lime)!important;color:var(--nl-bg)!important}
+html body #app#app .drw-ok,html body #app#app .pacts .lime,html body #app#app .pbtns button.lime,html body #app#app .pacts .go{background:var(--nl-lime)!important;color:var(--nl-bg)!important;border-color:var(--nl-lime)!important}
+html body #app#app .pacts button,html body #app#app .pbtns button{background:var(--nl-card2)!important;color:#fff!important;border:1px solid var(--nl-line)!important}
+html body #app#app .pacts .lime,html body #app#app .pacts .go,html body #app#app .pbtns button.lime{background:var(--nl-lime)!important;color:var(--nl-bg)!important}
+html body #app#app .pbtn{background:var(--nl-card2)!important;color:var(--nl-lime)!important;border-color:var(--nl-line)!important}
+html body #app#app .drw-tg,html body #app#app .gm-link{color:var(--nl-t2)!important}
+html body #app#app .prow,html body #app#app .pstats,html body #app#app #pTiny>*{background:var(--nl-card)!important;color:#fff!important;border-color:var(--nl-line)!important}
+html body #app#app .prow b,html body #app#app .pstats b{color:#fff!important}html body #app#app .prow small,html body #app#app .pstats small,html body #app#app .pstats span{color:var(--nl-t2)!important}
 #nlTag{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:var(--nl-or);color:#0B1426;font:800 10px/1 "Plus Jakarta Sans",sans-serif;padding:4px 8px;border-radius:99px;letter-spacing:.5px;pointer-events:none}
 html.gmx body,html body{background:#0B1426!important}
 </style>
@@ -12417,6 +12439,6 @@ function lvAlMin(v){var a=document.getElementById('lvAlert');if(!a)return;var on
   a.addEventListener('touchend',function(e){e.stopPropagation();if(y0==null)return;var t=e.changedTouches[0],dy=t.clientY-y0,dx=Math.abs(t.clientX-x0);y0=null;if(dx>Math.abs(dy))return;if(dy>40)lvAlMin(true);else if(dy<-40)lvAlMin(false)},{passive:true});
 })();
 </script>
-<div id="nlTag">BETA COLORES</div>
+<div id="nlTag">BETA COLORES 1.1</div>
 </body>
 </html>
