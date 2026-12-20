@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.119.3 — 🔧 Revisión: los últimos textos grises se ven en blanco, el modo Trail de la e-bike vuelve a azul (no se confunde con Eco) y se apaga un conversor antiguo de colores que mezclaba lima y azul y vigilaba toda la página. */
 /* v5.119.2 — 🗺️ Planificador: los campos de salida/llegada, las rutas alternativas, el perfil y las subidas ya se ven (azul noche). La tarjeta de subidas muestra siempre el desnivel del tramo (subida, bajada, altitud, pendiente máxima) y, si no hay subidas fuertes, los tramos que suben suave. */
 /* v5.119.1 — 🎨 Textos más visibles: en Ajustes el título va en naranja y la explicación en blanco luminoso; los textos grises de toda la app pasan a blanco claro. */
 /* v5.119.0 — 🎨 Nuevos colores «Noche Lima»: fondo y tarjetas azul noche, verde lima para botones y etiquetas, títulos en naranja, marco azul en cada tarjeta y efecto tecla al tocar (antes beta colores-beta.html 1.2). Solo imagen. */
@@ -1293,6 +1294,14 @@ html body #app#app .profwrap *:not(svg):not(svg *){color:#E6EDF7!important}
 html body #app#app .profwrap svg{background:transparent!important}
 html body #app#app .conf{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important;color:#fff!important}
 html body #app#app .conf b{color:var(--nl-or)!important}html body #app#app .conf small,html body #app#app .conf span,html body #app#app .conf p{color:#E6EDF7!important}
+/* v5.119.3 — Últimos textos grises sobre azul noche */
+html body #app#app :is(.nm,.grp-t,.l,.l em,.s-sub){color:#E6EDF7!important}
+html body #app#app .sheet :is(p,small,em,label):not([style*="color"]){color:#E6EDF7!important}
+html body #app#app .sheet .btn:not(.btn-lime):not([style*="color"]){color:#FFFFFF!important}
+html body #app#app :is(.sheet,.screen,.planpanel){--txt:#FFFFFF;--txt2:#E6EDF7;--card:#111D33;--card2:#16253F;--line:#22324D;--lime:#A3E635;--on-lime:#0B1426}
+html body #app#app .pc-tag{background:var(--nl-card2)!important;color:var(--nl-lime)!important}
+html body #app#app .mside button{color:#FFFFFF!important}
+html body #app#app .rec button{color:#0B1426!important}
 </style>
 </head>
 <body>
@@ -1615,7 +1624,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.2</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.3</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6199,7 +6208,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.119.2';let usoT=0;
+const USO_APP='pro',USO_VER='5.119.3';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -11275,7 +11284,7 @@ html.gmx .lvside button{background:#fff!important;border:2px solid #111!importan
 </style>
 <script>
 /* v5.69.0 — Quita los verdes lima que quedan escritos dentro de las tarjetas (también los que se crean al momento) y los pasa al azul Garmin */
-(function(){
+(function(){return; /* v5.119.3: desactivado, el verde lima vuelve a ser el color de la app */
   var RX=[[/#A3E635/gi,'#A3E635'],[/#C8DC3C/gi,'#A3E635'],[/rgb\(163, 230, 53\)/g,'rgb(11, 99, 206)'],[/rgb\(200, 220, 60\)/g,'rgb(11, 99, 206)'],[/rgba\(200, ?220, ?60,/g,'rgba(11, 99, 206,'],[/rgba\(163, ?230, ?53,/g,'rgba(11, 99, 206,']];
   var Q='[style*="A3E635"],[style*="a3e635"],[style*="C8DC3C"],[style*="c8dc3c"],[style*="163, 230, 53"],[style*="200, 220, 60"],[style*="200,220,60"],[style*="163,230,53"]';
   function fix(root){try{(root.querySelectorAll?root:document).querySelectorAll(Q).forEach(function(e){
@@ -11936,7 +11945,7 @@ html.gmx body:has(#app.live) #landFab{top:var(--gmFabTop,12px)!important;right:a
     const vr=window.vozRun;if(typeof vr==='function')window.vozRun=function(t){try{if(isEb(t)){vozSay(ebAns());return true}}catch(e){}return vr.apply(this,arguments)}})();
   /* Fila «⚡ Te quedan: Eco · Trail · Boost» debajo de las casillas de datos */
   /* v5.86.0 — Panel e-bike en ruta: batería con barra, modo en color, ayuda del motor, cadencia y km por modo */
-  const MC={Eco:'#16A34A',Trail:'#A3E635',Boost:'#EA580C',Andar:'#7C3AED',Apagado:'#6B7280'};
+  const MC={Eco:'#16A34A',Trail:'#3B82F6',Boost:'#EA580C',Andar:'#7C3AED',Apagado:'#6B7280'};
   setInterval(()=>{try{const f=$('gmF');let r=$('ebPan');
     if(!(live&&live.on&&f&&ok()&&(panelOn()||EB.on||EB.lost||EB.busy))){if(r)r.remove();return}
     if(!r){r=document.createElement('div');r.id='ebPan';f.after(r)}
@@ -12035,7 +12044,7 @@ html.gmx #s-rutas.live.spdMap .lvstats .lvbig{display:none!important}
 /* v5.90.0 — La velocidad pasa al mapa (abajo a la izquierda, estilo Garmin). Con la e-bike conectada, en el mismo
    recuadro van la batería y el modo; en el panel quedan motor ayuda, cadencia y km por modo. */
 (function(){
-  const MC={Eco:'#16A34A',Trail:'#A3E635',Boost:'#EA580C',Andar:'#7C3AED',Apagado:'#6B7280'};
+  const MC={Eco:'#16A34A',Trail:'#3B82F6',Boost:'#EA580C',Andar:'#7C3AED',Apagado:'#6B7280'};
   let o=null;
   setInterval(()=>{try{
     const s=document.getElementById('s-rutas');if(!s)return;
