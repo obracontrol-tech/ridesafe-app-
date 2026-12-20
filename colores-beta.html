@@ -177,7 +177,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>RideSafe IA · Beta colores 1.1</title>
+<title>RideSafe IA · Beta colores 1.2</title>
 <meta name="description" content="RideSafe IA — organiza salidas en bici con tu comunidad: día, hora, punto de salida y punto de encuentro.">
 <meta name="theme-color" content="#0E1A2B">
 <link rel="manifest" href="manifest.json">
@@ -1249,6 +1249,11 @@ html body #app#app .pbtn{background:var(--nl-card2)!important;color:var(--nl-lim
 html body #app#app .drw-tg,html body #app#app .gm-link{color:var(--nl-t2)!important}
 html body #app#app .prow,html body #app#app .pstats,html body #app#app #pTiny>*{background:var(--nl-card)!important;color:#fff!important;border-color:var(--nl-line)!important}
 html body #app#app .prow b,html body #app#app .pstats b{color:#fff!important}html body #app#app .prow small,html body #app#app .pstats small,html body #app#app .pstats span{color:var(--nl-t2)!important}
+/* 1.2 — Marco azul fino en cada tarjeta + efecto tecla al pasar o tocar */
+html body #app#app .li,html body #app#app .qa button,html body #app#app .pcard,html body #app#app .rc,html body #app#app .goal,html body #app#app #updCard,html body #app#app .ebC{border:1.5px solid rgba(59,130,246,.75)!important;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease!important;cursor:pointer}
+html body #app#app .li:hover,html body #app#app .qa button:hover,html body #app#app .pcard:hover,html body #app#app .rc:hover,html body #app#app .goal:hover,html body #app#app #updCard:hover{transform:translateY(-3px)!important;border-color:var(--nl-lime)!important;box-shadow:0 0 0 1px var(--nl-lime),0 10px 24px rgba(163,230,53,.18)!important;background:linear-gradient(160deg,#1B2E4F,#13213A)!important}
+html body #app#app .li:active,html body #app#app .qa button:active,html body #app#app .pcard:active,html body #app#app .rc:active,html body #app#app .goal:active,html body #app#app #updCard:active{transform:translateY(1px) scale(.985)!important;border-color:var(--nl-lime)!important;box-shadow:0 0 0 2px var(--nl-lime),0 2px 8px rgba(0,0,0,.4)!important;background:linear-gradient(160deg,#20365C,#16253F)!important}
+html body #app#app .li:focus-visible,html body #app#app .qa button:focus-visible,html body #app#app .pcard:focus-visible{outline:2px solid var(--nl-lime)!important;outline-offset:2px}
 #nlTag{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:var(--nl-or);color:#0B1426;font:800 10px/1 "Plus Jakarta Sans",sans-serif;padding:4px 8px;border-radius:99px;letter-spacing:.5px;pointer-events:none}
 html.gmx body,html body{background:#0B1426!important}
 </style>
@@ -12439,6 +12444,6 @@ function lvAlMin(v){var a=document.getElementById('lvAlert');if(!a)return;var on
   a.addEventListener('touchend',function(e){e.stopPropagation();if(y0==null)return;var t=e.changedTouches[0],dy=t.clientY-y0,dx=Math.abs(t.clientX-x0);y0=null;if(dx>Math.abs(dy))return;if(dy>40)lvAlMin(true);else if(dy<-40)lvAlMin(false)},{passive:true});
 })();
 </script>
-<div id="nlTag">BETA COLORES 1.1</div>
+<div id="nlTag">BETA COLORES 1.2</div>
 </body>
 </html>
