@@ -2,6 +2,7 @@
 <html lang="es" class="gmx">
 <head>
 <script>
+/* v5.119.2 — 🗺️ Planificador: los campos de salida/llegada, las rutas alternativas, el perfil y las subidas ya se ven (azul noche). La tarjeta de subidas muestra siempre el desnivel del tramo (subida, bajada, altitud, pendiente máxima) y, si no hay subidas fuertes, los tramos que suben suave. */
 /* v5.119.1 — 🎨 Textos más visibles: en Ajustes el título va en naranja y la explicación en blanco luminoso; los textos grises de toda la app pasan a blanco claro. */
 /* v5.119.0 — 🎨 Nuevos colores «Noche Lima»: fondo y tarjetas azul noche, verde lima para botones y etiquetas, títulos en naranja, marco azul en cada tarjeta y efecto tecla al tocar (antes beta colores-beta.html 1.2). Solo imagen. */
 /* v5.118.2 — 📱 Android: la pantalla ya no vuelve a vertical cada vez que llega un aviso del grupo; se queda en horizontal hasta que tú la cambies. */
@@ -1174,7 +1175,7 @@ button,.btn,.li,.chip,.mini,.lvcatch,[onclick]{touch-action:manipulation;-webkit
 
 <style id="nlTema">
 /* ===== v5.119.0 — TEMA «Noche Lima» — azul noche + verde lima + naranja. Solo imagen. ===== */
-html{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#E6EDF7;
+html,html:root[data-theme]{--nl-bg:#0B1426;--nl-card:#111D33;--nl-card2:#16253F;--nl-line:#22324D;--nl-lime:#A3E635;--nl-or:#FDBA74;--nl-t2:#E6EDF7;
  --bg:#0B1426;--card:#111D33;--card2:#16253F;--line:#22324D;--lime:#A3E635;--on-lime:#0B1426;--txt:#FFFFFF;--txt2:#E6EDF7}
 html body,html body #app#app .screen,html body #app{background:var(--nl-bg)!important;color:#fff!important}
 html body #app#app .head{background:var(--nl-bg)!important;border-bottom:3px solid var(--nl-lime)!important}
@@ -1262,6 +1263,36 @@ html body #app#app .set{color:var(--nl-or)!important;font-weight:800!important}
 html body #app#app .set small,html body #app#app .set small *,html body #app#app .set p{color:#F3F7FC!important;font-size:13px!important;line-height:1.45!important}
 html body #app#app .set small b{color:#FFFFFF!important}
 html body #app#app .screen small[style*="--txt2"],html body #app#app .screen p[style*="--txt2"]{color:#E6EDF7!important}
+/* v5.119.2 — Planificador: campos, rutas alternativas, perfil y subidas en azul noche */
+html body #app#app .pfield{background:var(--nl-card2)!important;color:#fff!important;border:1.5px solid rgba(59,130,246,.75)!important}
+html body #app#app .pfield.ph{color:#C9D5E6!important}
+html body #app#app .pic,html body #app#app .pic svg{color:#fff!important;stroke:#fff!important}
+html body #app#app #pAlts .alt{background:var(--nl-card)!important;color:#fff!important;border:2px solid var(--nl-line)!important}
+html body #app#app #pAlts .alt.on{border-color:var(--nl-lime)!important;background:var(--nl-card2)!important}
+html body #app#app #pAlts .alt b{color:var(--nl-or)!important}html body #app#app #pAlts .alt small,html body #app#app #pAlts .alt i,html body #app#app #pAlts .ahint{color:#E6EDF7!important}
+html body #app#app #pAlts .alt.on i{color:var(--nl-lime)!important}
+html body #app#app .gmPlanTop{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important}
+html body #app#app .gmPlanTop .row{color:#fff!important;border-top:1px solid var(--nl-line)!important}
+html body #app#app .gmPlanTop .row span i{color:#C9D5E6!important}
+html body #app#app .gmProf{background:#0F1B31!important;border-color:var(--nl-line)!important}
+html body #app#app .gmList{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important;color:#fff!important}
+html body #app#app .gmList>b{color:var(--nl-or)!important}
+html body #app#app .gmList p,html body #app#app .gmList small{color:#E6EDF7!important}
+html body #app#app .gmClimb{background:transparent!important;color:#fff!important;border-color:var(--nl-line)!important}
+html body #app#app .gmClimb .d,html body #app#app .gmClimb .r span{color:#fff!important}
+html body #app#app .gmClimb .n{border-color:var(--nl-lime)!important;color:#fff!important;background:var(--nl-card2)!important}
+html body #app#app .gmSum{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font:700 14px "Plus Jakarta Sans",sans-serif;color:#fff}
+html body #app#app .gmSum span{white-space:nowrap}html body #app#app .gmSum em{font-style:normal;color:var(--nl-lime)}
+html body #app#app .gmSoft{margin:8px 0 0;font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--nl-or)}
+html body #app#app #s-rutas.planning .planpanel>.pdown{box-shadow:0 0 0 100vmax var(--nl-bg)!important}
+html body #app#app .pstats{background:transparent!important}
+html body #app#app .pstats>div{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important;color:#fff!important}
+html body #app#app .pstats>div b{color:#fff!important}html body #app#app .pstats>div span{color:#E6EDF7!important}
+html body #app#app .profwrap{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important;color:#fff!important}
+html body #app#app .profwrap *:not(svg):not(svg *){color:#E6EDF7!important}
+html body #app#app .profwrap svg{background:transparent!important}
+html body #app#app .conf{background:var(--nl-card)!important;border:1.5px solid rgba(59,130,246,.75)!important;color:#fff!important}
+html body #app#app .conf b{color:var(--nl-or)!important}html body #app#app .conf small,html body #app#app .conf span,html body #app#app .conf p{color:#E6EDF7!important}
 </style>
 </head>
 <body>
@@ -1584,7 +1615,7 @@ al grupo</button></div>
     <button class="li" onclick="deleteAccount()"><span class="em">🗑️</span><div><b style="color:var(--red)">Borrar mi cuenta y mis datos</b><small>No se puede deshacer</small></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <div class="shopline" id="shopLine" style="display:none"></div>
-  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.1</p>
+  <p style="color:var(--txt2);font-size:13px;text-align:center;margin-top:20px">RideSafe IA Pro · versión 5.119.2</p>
 </section>
 
 <!-- ============ BARRA INFERIOR ============ -->
@@ -6168,7 +6199,7 @@ function gmapsRest(){
   open(null)}
 /* v5.109.0 — 🥐 Pasar los sitios de la carpeta 🍽️ Restaurantes a «Esmorzars ciclistes» (llegan a la consola para aprobarlos) */
 /* v5.110.0 — 📱 Uso real: cada vez que se abre la app (como mucho cada 3 h) se apunta que este ciclista la usa (app, versión, móvil y día). Lo ve el administrador en la consola. */
-const USO_APP='pro',USO_VER='5.119.1';let usoT=0;
+const USO_APP='pro',USO_VER='5.119.2';let usoT=0;
 function usoOs(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Macintosh/.test(u)?'mac':'otro'}
 function usoPing(){
   try{if(!db||!uid||Date.now()-usoT<3*3600e3)return;usoT=Date.now();
@@ -10550,6 +10581,23 @@ html.gmx .planpanel{border-radius:14px 14px 0 0!important}
     var c=u&&u.coords;if(!c||c.length<3||!c.some(function(p){return p[2]}))return null;
     var d=0,P=[{d:0,e:+c[0][2]||0}];for(var i=1;i<c.length;i++){d+=hav(c[i-1],c[i]);P.push({d:d,e:+c[i][2]||0})}return P;
   }
+  // v5.119.2 — Resumen del desnivel del tramo y subidas suaves (cuando no hay subidas fuertes)
+  function sumHTML(P0){try{var P=smooth(P0),up=0,dn=0,mx=-1e9,mn=1e9,gx=0;
+    for(var i=1;i<P.length;i++){var de=P[i].e-P[i-1].e;if(de>0)up+=de;else dn-=de}
+    for(var k=0;k<P.length;k++){if(P[k].e>mx)mx=P[k].e;if(P[k].e<mn)mn=P[k].e;var m=k;while(m<P.length-1&&P[m].d-P[k].d<0.2)m++;if(m>k){var g=(P[m].e-P[k].e)/((P[m].d-P[k].d)*10);if(g>gx)gx=g}}
+    return '<div class="gmSum"><span>↑ <em>'+Math.round(up)+' m</em> subida</span><span>↓ <em>'+Math.round(dn)+' m</em> bajada</span><span>⛰️ '+Math.round(mn)+'–'+Math.round(mx)+' m altitud</span><span>📈 máx. <em>'+Math.max(0,Math.round(gx))+'%</em></span></div>'}catch(e){return ''}}
+  function softHTML(P0){try{var P=smooth(P0),tot=P[P.length-1].d,S=[],step=0.5,C=[];
+      function at2(x){for(var k=1;k<P.length;k++)if(P[k].d>=x){var a=P[k-1],b=P[k],t=(x-a.d)/Math.max(1e-6,b.d-a.d);return a.e+(b.e-a.e)*t}return P[P.length-1].e}
+      function idx(x){for(var k=0;k<P.length;k++)if(P[k].d>=x)return k;return P.length-1}
+      for(var x=0;x<tot-1e-6;x+=step){var x2=Math.min(tot,x+step);S.push({d0:x,d1:x2,g:(at2(x2)-at2(x))})}
+      var cur=null;S.forEach(function(s){var pct=s.g/((s.d1-s.d0)*10);if(pct>=1){if(cur){cur.d1=s.d1;cur.gain+=s.g}else cur={d0:s.d0,d1:s.d1,gain:s.g}}else{if(cur)C.push(cur);cur=null}});if(cur)C.push(cur);
+      C=C.filter(function(c){return c.gain>=10}).map(function(c){c.len=c.d1-c.d0;c.pct=c.gain/(c.len*10);c.gain=Math.round(c.gain);c.a=idx(c.d0);c.b=idx(c.d1);return c});
+      var all=P[P.length-1].e-P[0].e;
+      var head=all>=15?'<p style="margin:6px 0 0">Sin subidas fuertes: sube poco a poco, <b>'+Math.round(all)+' m</b> en '+f1(tot)+' km (media '+(all/(tot*10)).toFixed(1).replace('.',',')+'%).</p>':'<p style="margin:6px 0 0">Ruta llana, sin subidas 👍</p>';
+      if(!C.length)return head;
+      C.sort(function(a,b){return b.gain-a.gain});C=C.slice(0,4).sort(function(a,b){return a.d0-b.d0});
+      return head+'<div class="gmSoft">Tramos que suben más</div>'+C.map(function(c,i){return row(P0,c,i+1,C.length,'suave')}).join('');
+    }catch(e){return '<p style="margin:6px 0 0">Ruta sin subidas importantes 👍</p>'}}
   // ---- Planificar: lista de subidas + botón ¡Vamos! ----
   var rp=window.renderPlan;
   window.renderPlan=function(){
@@ -10558,7 +10606,7 @@ html.gmx .planpanel{border-radius:14px 14px 0 0!important}
       var old=document.getElementById('gmPlanClimbs');if(old)old.remove();
       var r=plan.route,P=profOf(r);if(!P)return out;var C=climbs(P);var box=document.getElementById('pRows');if(!box)return out;
       var html='<div class="gmList" id="gmPlanClimbs"><b style="font-size:15px">⛰️ Subidas de la ruta · '+C.length+'</b>'+
-        (C.length?C.slice(0,6).map(function(c,i){return row(P,c,i+1,C.length,'')}).join(''):'<p style="color:var(--txt2);margin:6px 0 0">Ruta sin subidas importantes 👍</p>')+'</div>';
+        sumHTML(P)+(C.length?C.slice(0,6).map(function(c,i){return row(P,c,i+1,C.length,'')}).join(''):softHTML(P))+'</div>';
       box.insertAdjacentHTML('beforeend',html);
     }catch(e){console.warn('gm plan',e)}
     return out};
